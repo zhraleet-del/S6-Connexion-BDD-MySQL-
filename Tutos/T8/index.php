@@ -16,6 +16,4 @@ $articles = $stmt->fetchAll();
 // 2. Récupération des catégories pour la navigation
 $stmtCategories = $pdo->query("SELECT * FROM categories ORDER BY libelle ASC");
 $categories = $stmtCategories->fetchAll();
-
-require 'public-index.php';
 ?>
