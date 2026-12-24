@@ -1,6 +1,8 @@
 <?php
-// S6 : Connexion à la vraie base de données (PDO)
+// S6 : Connexion à la base de données relationnelle via PDO
 require_once 'db.php';
+
+// 1. Récupération des articles avec leur catégorie associée
 $sql = "
     SELECT a.*, c.libelle AS categorie_libelle, c.couleur AS categorie_couleur
     FROM articles a
@@ -11,8 +13,9 @@ $sql = "
 $stmt = $pdo->query($sql);
 $articles = $stmt->fetchAll();
 
+// 2. Récupération des catégories pour la navigation
 $stmtCategories = $pdo->query("SELECT * FROM categories ORDER BY libelle ASC");
 $categories = $stmtCategories->fetchAll();
 
-var_dump($articles);
+require 'public-index.php';
 ?>
